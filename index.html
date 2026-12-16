@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>USM BSU Christmas in Japan 2026</title>
+<meta name="claude:search" content="A phone-friendly trip schedule for USM BSU Christmas in Japan 2026. It opens on today’s events in Japan time and has a full day-by-day schedule with morning, afternoon and evening plans.">
+<style>
+:root{box-sizing:border-box;--bg:#f3f8f3;--card:#fff;--ink:#17251c;--mute:#4d6253;--accent:#b3141f;--on:#fff;--green:#146b3a;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1f15;--card:#173023;--ink:#fff;--mute:#b9cfc0;--accent:#ff8389;--on:#2a0a0c;--green:#6fd196}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1f15;--card:#173023;--ink:#fff;--mute:#b9cfc0;--accent:#ff8389;--on:#2a0a0c;--green:#6fd196}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,-apple-system,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:34rem;margin:auto;padding:16px}
+h1{font-size:1.25rem;margin:0 0 12px;color:var(--green);text-align:center}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);display:flex;gap:8px;padding:8px 0;z-index:5}
+button{flex:1;font:inherit;font-weight:600;padding:12px;border-radius:10px;border:2px solid var(--accent);background:none;color:var(--accent)}
+button[aria-pressed="true"]{background:var(--accent);color:var(--on)}
+section{margin:20px 0 32px}
+h2{margin:0 0 8px;font-size:2rem;line-height:1.1;color:var(--accent);border-bottom:6px dashed var(--green);padding-bottom:6px}
+h2 small{display:block;font-size:1.1rem;color:var(--accent)}
+.slot{border-left:6px solid var(--green);background:var(--card);border-radius:10px;padding:10px 14px;margin-top:8px}
+h3{margin:0;font-size:.9rem;color:var(--green)}
+p{margin:4px 0 0}
+.loc{color:var(--mute);font-size:.92rem;margin-top:0}
+@media print{nav{display:none}body{background:#fff;font-size:11pt}section,.slot{break-inside:avoid}h2{font-size:18pt}.slot{padding:4px 0;margin:0}}
+</style>
+</head>
+<body>
+<main>
+<h1>🎄 USM BSU Christmas in Japan 2026 🎅</h1>
+<nav><button id="bt">⭐ Today</button><button id="bf">🎁 Full schedule</button></nav>
+<div id="out"></div>
+</main>
+<script>
+// Each day: [date, morning, afternoon, evening]. Each item: [activity, location]. [] shows as TBD.
+const A="Airbnb",K="Ark Church",P="Prep for Ringo Gakuen",S="Prep for Student Event";
+const D=[
+[16,[["5 Minute English Training",A]],[["Guys: Ark Church Kids",K],["Girls: Lunch and games at Hokusei University","Hokusei"]],[["Girls: Making salt dough ornaments","Haley’s Apt."]]],
+[17,[["Daily Briefing"],["Depart for HUE",A]],[["Lunch and games with students","HUE"]],[["5 Minute English","Ainosato Station"],["Dinner","Sapporo Station"]]],
+[18,[["Prep for Ringo Gakuen",A]],[["Prep for 12/20 Church",A],["5 Minute English","Odori Park"]],[["Dinner and Illumination with friends","Odori Park"]]],
+[19,[[P,A]],[["12:00–4:30 Ringo Gakuen","South Hiragishi Community Center"]],[["Dinner","Soup Curry King"]]],
+[20,[["Church",K]],[["Potluck",K]],[]],
+[21,[[S,A]],[],[["6:00 Ainosato students","Café Olive"]]],
+[22,[[S,""]],[],[["6:00 Hiragishi students","Trise Café"]]],
+[23,[["Prep for Ark Kids Christmas",""]],[["3:00 Kids Christmas",K]],[]],
+[24,[],[],[["Christmas Eve Service",K]]],
+[25,[["Christmas",""]],[],[["Community Christmas Party","Hiragishi Community Center"]]],
+[26,[],[],[]],
+[27,[["Church",K]],[["Basketball Game","Kitayell Arena"]],[]],
+[28,[["Depart for airport",""]],[],[]]];
+const el=(tag,text,parent,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.appendChild(e);return e};
+const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const iso=d=>'2026-12-'+d;
+let shown='';
+function render(){
+  const full=location.hash==='#full',now=today(),out=document.getElementById('out');
+  shown=now;out.textContent='';
+  document.getElementById('bt').setAttribute('aria-pressed',!full);
+  document.getElementById('bf').setAttribute('aria-pressed',full);
+  let days=D;
+  if(!full){
+    days=D.filter(d=>iso(d[0])===now);
+    if(!days.length){
+      const before=now<iso(16);
+      el('p',before?'The schedule starts December 16. Here’s the first day.':'The trip schedule has ended. Here’s the last day.',out);
+      days=[before?D[0]:D[D.length-1]];
+    }
+  }
+  for(const [d,...slots] of days){
+    const s=el('section','',out),h=el('h2','',s);
+    const wd=new Date(Date.UTC(2026,11,d)).toLocaleDateString('en-US',{weekday:'long',timeZone:'UTC'});
+    if(iso(d)===now)el('small','Today',h);
+    h.appendChild(document.createTextNode((d===24||d===25?'🎅 ':'🎄 ')+wd+', Dec. '+d));
+    slots.forEach((items,i)=>{
+      const box=el('div','',s,'slot');
+      el('h3',['Morning','Afternoon','Evening'][i],box);
+      if(!items.length)el('p','TBD',box);
+      for(const [what,where] of items){
+        el('p',what,box);
+        if(where!==undefined)el('p','Location: '+(where||'TBD'),box,'loc');
+      }
+    });
+  }
+}
+function go(h){history.replaceState(null,'',h);render();scrollTo(0,0)}
+document.getElementById('bt').onclick=()=>go('#today');
+document.getElementById('bf').onclick=()=>go('#full');
+addEventListener('hashchange',render);
+addEventListener('beforeprint',()=>{if(location.hash!=='#full')go('#full')});
+const tick=()=>{if(today()!==shown)render()};
+addEventListener('visibilitychange',tick);setInterval(tick,60000);
+render();
+</script>
+</body>
+</html>

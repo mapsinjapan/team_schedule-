@@ -40,18 +40,18 @@ p{margin:4px 0 0}
 const A="Airbnb",K="Ark Church",P="Prep for Ringo Gakuen",S="Prep for Student Event";
 const D=[
 [16,[["5 Minute English Training",A]],[["Guys: Ark Church Kids",K],["Girls: Lunch and games at Hokusei University","Hokusei"]],[["Girls: Making salt dough ornaments","Haley’s Apt."]]],
-[17,[["Daily Briefing"],["Depart for HUE",A]],[["Lunch and games with students","HUE"]],[["5 Minute English","Ainosato Station"],["Dinner","Sapporo Station"]]],
-[18,[["Prep for Ringo Gakuen",A]],[["Prep for 12/20 Church",A],["5 Minute English","Odori Park"]],[["Dinner and Illumination with friends","Odori Park"]]],
-[19,[[P,A]],[["12:00–4:30 Ringo Gakuen","South Hiragishi Community Center"]],[["Dinner","Soup Curry King"]]],
-[20,[["Church",K]],[["Potluck",K]],[]],
-[21,[[S,A]],[],[["6:00 Ainosato students","Café Olive"]]],
-[22,[[S,""]],[],[["6:00 Hiragishi students","Trise Café"]]],
-[23,[["Prep for Ark Kids Christmas",""]],[["3:00 Kids Christmas",K]],[]],
+[17,[["Depart for HUE (9:45)",A]],[["Lunch and games with students","HUE"]],[["5 Minute English (3:30–4:30)","Ainosato Station"],["Dinner","Sapporo Station"]]],
+[18,[["Food Prep for Ringo Gakuen",A]],[["Prep for 12/20 Church",A],["5 Minute English","Odori Park"]],[["Dinner and Illumination with friends","Odori Park"]]],
+[19,[[P,A]],[["Ringo Gakuen (12:00–4:30)","South Hiragishi Community Center"]],[["Dinner","Soup Curry King"]]],
+[20,[["Depart for Church (9:00)",K]],[["Potluck & Games (1:00)",K]],[]],
+[21,[["Depart for Church Prayer Meeting (9:00)",K]],[[S,""]],[["Ainosato students (6:00)","Café Olive"]]],
+[22,[[S,A]],[["Set Up Student Event (4:30)","Trise Café"]],[["Hiragishi students (6:00–8:00)","Trise Café"]]],
+[23,[["Prep for Ark Kids Christmas",A]],[["Depart for Church (12:00)"],["Kids Christmas (3:00–5:00)",K]],[]],
 [24,[],[],[["Christmas Eve Service",K]]],
-[25,[["Christmas",""]],[],[["Community Christmas Party","Hiragishi Community Center"]]],
+[25,[["Christmas",""]],[["Prep for Christmas Event (3:00)",A]],[["Community Christmas Party (6:00–8:00)","Hiragishi Community Center"]]],
 [26,[],[],[]],
-[27,[["Church",K]],[["Basketball Game","Kitayell Arena"]],[]],
-[28,[["Depart for airport",""]],[],[]]];
+[27,[["Depart for Church (9:30)",K]],[["Basketball Game (2:00)","Kitayell Arena"]],[]],
+[28,[["Depart for airport",""],["Flight: AirDo HD18 (time TBD)"]],[],[]]];
 const el=(tag,text,parent,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.appendChild(e);return e};
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const iso=d=>'2026-12-'+d;
@@ -74,7 +74,7 @@ function render(){
     const s=el('section','',out),h=el('h2','',s);
     const wd=new Date(Date.UTC(2026,11,d)).toLocaleDateString('en-US',{weekday:'long',timeZone:'UTC'});
     if(iso(d)===now)el('small','Today',h);
-    h.appendChild(document.createTextNode((d===24||d===25?'🎅 ':'🎄 ')+wd+', Dec. '+d));
+    h.appendChild(document.createTextNode((d===24||d===25?'🎅 ':'🎄 ')+wd+' December '+d+([1,21].includes(d%100)||d===31?'st':d===2||d===22?'nd':d===3||d===23?'rd':'th')));
     slots.forEach((items,i)=>{
       const box=el('div','',s,'slot');
       el('h3',['Morning','Afternoon','Evening'][i],box);

@@ -27,6 +27,7 @@ h3{margin:0;font-size:.9rem;color:var(--green)}
 p{margin:4px 0 0}
 #verse{text-align:center;font-style:italic}
 #verse p{white-space:pre-line}
+.loc a{color:var(--accent);font-weight:600}
 .loc{color:var(--mute);font-size:.92rem;margin-top:0}
 @media print{nav{display:none}body{background:#fff;font-size:11pt}section,.slot{break-inside:avoid}h2{font-size:18pt}.slot{padding:4px 0;margin:0}}
 </style>
@@ -48,6 +49,13 @@ p{margin:4px 0 0}
 <script>
 // Each day: [date, morning, afternoon, evening]. Each item: [activity, location]. [] shows as TBD.
 const A="Airbnb",K="Ark Church",P="Prep for Ringo Gakuen",S="Prep for Student Event";
+const MAPS={
+"Ark Church":"https://maps.app.goo.gl/it3STVHWos1ex5YLA?g_st=ic",
+"Café Olive":"https://maps.app.goo.gl/5QfrbidBptoUmxda9?g_st=i&utm_campaign=ac-im",
+"Café Olive @ Ark Church":"https://maps.app.goo.gl/5QfrbidBptoUmxda9?g_st=i&utm_campaign=ac-im",
+"Trise Café":"https://maps.app.goo.gl/DLEyt8PYZdrJLgCP6?g_st=i&utm_campaign=ac-im",
+"Hiragishi Community Center":"https://maps.app.goo.gl/Gp8gwUsyQ64zEF48A?g_st=i&utm_campaign=ac-im"
+};
 const D=[
 [16,[["5 Minute English Training",A]],[["Guys: Ark Church Kids",K],["Girls: Lunch and games at Hokusei University","Hokusei"]],[["Girls: Making salt dough ornaments","Haley’s Apt."]]],
 [17,[["Depart for HUE (9:45)",A]],[["Lunch and games with students","HUE"]],[["5 Minute English (3:30–4:30)","Ainosato Station"],["Dinner","Sapporo Station"]]],
@@ -92,7 +100,9 @@ function render(){
       if(!items.length)el('p','TBD',box);
       for(const [what,where] of items){
         el('p',what,box);
-        if(where!==undefined)el('p','Location: '+(where||'TBD'),box,'loc');
+        if(where!==undefined){const p=el('p','Location: ',box,'loc'),u=MAPS[where];
+          if(u&&u.startsWith('https://')){const a=el('a',where,p);a.href=u;a.target='_blank';a.rel='noopener'}
+          else p.appendChild(document.createTextNode(where||'TBD'))}
       }
     });
   }
